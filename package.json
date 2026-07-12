@@ -1,0 +1,12 @@
+{
+  "name": "calculator-dynamic",
+  "version": "1.0.0",
+  "description": "Dynamic calculator with server-side calculation and history",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
