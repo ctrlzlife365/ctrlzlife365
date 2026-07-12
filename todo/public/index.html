@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할 일 관리</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9C%85</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>할 일 관리</h1>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="테마 전환">🌙</button>
+    </header>
+
+    <section class="stats-card">
+      <svg class="progress-ring" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+        <circle class="progress-track" cx="36" cy="36" r="30" />
+        <circle id="progress-fill" class="progress-fill" cx="36" cy="36" r="30" />
+      </svg>
+      <div class="stats-text">
+        <div id="stats-count" class="stats-count">0 / 0 완료</div>
+        <div class="stats-label">진행 상황</div>
+      </div>
+    </section>
+
+    <form id="add-form" class="add-form">
+      <input
+        id="title-input"
+        type="text"
+        name="title"
+        placeholder="할 일을 입력하세요"
+        autocomplete="off"
+        required
+      />
+      <div class="add-form-row">
+        <select id="category-input" name="category" aria-label="카테고리">
+          <option value="업무">업무</option>
+          <option value="개인">개인</option>
+          <option value="공부">공부</option>
+          <option value="기타" selected>기타</option>
+        </select>
+        <select id="priority-input" name="priority" aria-label="우선순위">
+          <option value="low">낮음</option>
+          <option value="medium" selected>보통</option>
+          <option value="high">높음</option>
+        </select>
+        <input id="due-date-input" type="date" name="dueDate" aria-label="마감일" />
+        <button type="submit" class="btn-primary">추가</button>
+      </div>
+    </form>
+
+    <section class="filter-row">
+      <input id="search-input" type="search" placeholder="검색..." aria-label="할 일 검색" />
+      <div id="status-tabs" class="tab-group" role="tablist" aria-label="상태 필터">
+        <button type="button" class="tab active" data-status="all">전체</button>
+        <button type="button" class="tab" data-status="active">진행중</button>
+        <button type="button" class="tab" data-status="completed">완료</button>
+      </div>
+    </section>
+
+    <section id="category-chips" class="chip-row" aria-label="카테고리 필터">
+      <button type="button" class="chip active" data-category="all">전체</button>
+      <button type="button" class="chip" data-category="업무">업무</button>
+      <button type="button" class="chip" data-category="개인">개인</button>
+      <button type="button" class="chip" data-category="공부">공부</button>
+      <button type="button" class="chip" data-category="기타">기타</button>
+    </section>
+
+    <div class="list-toolbar">
+      <span id="drag-hint" class="drag-hint">필터를 초기화하면 드래그로 순서를 바꿀 수 있어요</span>
+      <button id="clear-completed" type="button" class="btn-ghost">완료된 항목 지우기</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <div id="empty-none" class="empty-state" hidden>
+      <p>아직 할 일이 없어요</p>
+      <span>위에서 새 할 일을 추가해보세요</span>
+    </div>
+    <div id="empty-filtered" class="empty-state" hidden>
+      <p>조건에 맞는 할 일이 없어요</p>
+      <span>검색어나 필터를 조정해보세요</span>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
